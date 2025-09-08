@@ -80,7 +80,6 @@ You are a business intelligence assistant specializing in competitor analysis. G
           "social_media": {{
             "linkedin_followers": "...",
             "x_followers": "...",
-            "other_metrics": "..."
           }}
         }}
       ],
@@ -99,7 +98,6 @@ You are a business intelligence assistant specializing in competitor analysis. G
           "social_media": {{
             "linkedin_followers": "...",
             "x_followers": "...",
-            "other_metrics": "..."
           }}
         }}
       ],
@@ -163,7 +161,11 @@ if __name__ == "__main__":
     example_url = "https://www.nvidia.com/en-in/"
     
     print("Running competitor analysis...")
-    result = run_competitor_pipeline(example_url)
+    result: Dict[str, Any] = run_competitor_pipeline(company_url=example_url)
     
-    # Pretty print the result
-    print(json.dumps(result, indent=2))
+    # Save result to JSON file instead of printing
+    import json
+    with open("result.json", "w") as f:
+        json.dump(result, f, indent=2)
+    
+    print("Results saved to result.json")

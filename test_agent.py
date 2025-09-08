@@ -1,6 +1,9 @@
 """
 Test script for the competitor analysis agent
 """
+from typing import Any,Dict
+
+
 import json
 from competitor_agent.enhanced_agent import CompetitorAnalysisAgent
 
@@ -13,11 +16,11 @@ def test_agent():
     agent = CompetitorAnalysisAgent()
     
     # Test with NVIDIA website
-    test_url = "https://citrusbug.com/"
+    test_url = "https://www.webearl.com/"
     print(f"Analyzing: {test_url}")
     
     # Run analysis
-    result = agent.analyze(test_url)
+    result: Dict[str, Any] = agent.analyze(company_url=test_url)
     
     # Save result
     with open("test_result.json", "w") as f:
